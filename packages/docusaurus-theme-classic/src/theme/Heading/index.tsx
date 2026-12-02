@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ReactNode} from 'react';
+import {useId, type ReactNode} from 'react';
 import clsx from 'clsx';
 import {translate} from '@docusaurus/Translate';
 import {useAnchorTargetClassName} from '@docusaurus/theme-common';
@@ -17,6 +17,7 @@ import './styles.module.css';
 export default function Heading({as: As, id, ...props}: Props): ReactNode {
   const brokenLinks = useBrokenLinks();
   const anchorTargetClassName = useAnchorTargetClassName(id);
+  const headingLabelId = useId();
 
   // H1 headings do not need an id because they don't appear in the TOC.
   if (As === 'h1' || !id) {
@@ -39,9 +40,10 @@ export default function Heading({as: As, id, ...props}: Props): ReactNode {
   return (
     <As
       {...props}
+      aria-labelledby={headingLabelId}
       className={clsx('anchor', anchorTargetClassName, props.className)}
       id={id}>
-      {props.children}
+      <span id={headingLabelId}>{props.children}</span>
       <Link
         className="hash-link"
         to={`#${id}`}
